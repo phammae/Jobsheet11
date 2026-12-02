@@ -66,7 +66,7 @@ public class RekapLaundry17 {
     }
 
     static int hariTersibuk(int[][] data) {
-        int indeksHariMax = 0;
+        int indeksHariMaks = 0;
         int maksHari = 0;
 
         for (int j = 0; j < data[0].length; j++) {
@@ -76,10 +76,10 @@ public class RekapLaundry17 {
             }
             if (j == 0 || totalHari > maksHari) {
                 maksHari = totalHari;
-                indeksHariMax = j;
+                indeksHariMaks = j;
             }
         }
-        return indeksHariMax;
+        return indeksHariMaks;
     }
 
     static void tampilPendapatan(int[][] data, String[] layanan, int[] harga, int jumlahHari) {
