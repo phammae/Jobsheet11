@@ -1,5 +1,53 @@
+import java.util.Scanner;
+
 public class Kafe17 {
-    public static void Menu() {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+        boolean isMember = true;
+        Menu("Andi", isMember);
+        
+        int totalHarga = 0;
+        String lanjut;
+        do {
+            System.out.print("\nMasukkan nomor menu yang ingin anda pesan: ");
+            int pilihanMenu = sc.nextInt();
+            if (pilihanMenu < 1 || pilihanMenu > 6) {
+                System.out.println("Menu tidak tersedia!");
+                lanjut = "y";
+                continue;
+            }
+            System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+            int banyakItem = sc.nextInt();
+
+            totalHarga += hitungTotalHarga17(pilihanMenu, banyakItem);
+            System.out.print("Apakah ingin memesan menu lain (y/n)? ");
+            lanjut = sc.next();
+        } while (lanjut.equalsIgnoreCase("y"));
+
+        sc.nextLine();
+        System.out.print("Masukkan kode promo: ");
+        String kodePromo = sc.nextLine();
+
+        int diskon = hitungDiskon(totalHarga, kodePromo, isMember);
+        int totalBayar = totalHarga - diskon;   
+
+        System.out.println("==== STRUK PEMBAYARAN =====");
+        System.out.println("Total Harga : Rp" + totalHarga);
+        System.out.println("Total Diskon: Rp" + diskon);
+        System.out.println("Total Bayar : Rp" + totalBayar);
+    }
+    public static void Menu(String namaPelanggan, boolean isMember) {
+        System.out.println("Selamat Datang " + namaPelanggan + "!");
+
+        if (isMember) {
+            System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
+        }
+
+        // if (jamKunjung >= 14 && jamKunjung <= 16) {
+        //     System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
+        // }
+
         System.out.println("==== MENU RESTO KAFE =====");
         System.out.println("1. Kopi Hitam - Rp 15,000");
         System.out.println("2. Cappucino - Rp 20,000");
@@ -11,7 +59,29 @@ public class Kafe17 {
         System.out.println("Silahkan pilih menu yang anda inginkan.");
     }
 
-    public static void main(String[] args) {
-        Menu();
+    public static int hitungTotalHarga17(int pilihanMenu, int banyakItem) {
+        int hargaItems[] = {15000, 20000, 22000, 12000, 10000, 18000};
+
+        int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
+        return hargaTotal;
     }
+
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+        int diskonPromo = 0;
+        if (kodePromo.equals("DISKON50")) {
+            diskonPromo = total * 50/100;
+        } else if (kodePromo.equals("DISKON30")) {
+            diskonPromo = total * 30/100;
+        } else {
+            System.out.println("Kode promo tidak valid.");
+        }
+
+        int diskonMember = 0;
+        if (isMember) {
+            diskonMember = total * 30/100;
+        }
+
+        return diskonPromo + diskonMember;
+    }
+
 }
